@@ -574,4 +574,132 @@
       <!-- Instagram Callout Banner -->
       <a href="https://instagram.com/kimpalegames" target="_blank" rel="noopener noreferrer" class="ig-callout reveal">
         <span>Perhaps more <strong>ABYSS NEEDLE</strong> on IG?</span>
-        <svg class="ig-icon" viewBox="0 0 24
+        <svg class="ig-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+          <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+          <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+        </svg>
+      </a>
+    </div>
+
+    <footer>
+      © 2026 KIMPALE STUDIO · OULU, FINLAND
+    </footer>
+  </main>
+
+  <!-- Monochrome Bottom Quick-Access Menu Bar -->
+  <nav class="thumb-dock" aria-label="Quick Navigation">
+    <a href="#studio" class="dock-link active" data-target="studio">Studio</a>
+    <a href="#abyss-needle" class="dock-link" data-target="abyss-needle">Abyss Needle</a>
+    <a href="#pedigree" class="dock-link" data-target="pedigree">Pedigree</a>
+    <a href="#connect" class="dock-link" data-target="connect">Connect</a>
+  </nav>
+
+  <script>
+    // 1. Discreet Metallic Sheen & Subtle Chunk Tilt
+    (function initSpecularity() {
+      const root = document.documentElement;
+      const chunk = document.querySelector('.chunk-logo');
+
+      function updateLighting(xPct, yPct, tiltDeg = 0) {
+        root.style.setProperty('--sheen-x', `${xPct.toFixed(1)}%`);
+        root.style.setProperty('--sheen-y', `${yPct.toFixed(1)}%`);
+        if (chunk) {
+          chunk.style.transform = `translateY(-2px) rotate(${tiltDeg.toFixed(2)}deg)`;
+        }
+      }
+
+      window.addEventListener('pointermove', (e) => {
+        const x = (e.clientX / window.innerWidth) * 100;
+        const y = (e.clientY / window.innerHeight) * 100;
+        updateLighting(x, y, ((x - 50) / 50) * 2.2);
+      }, { passive: true });
+
+      function handleOrientation(e) {
+        if (e.gamma === null || e.beta === null) return;
+        const g = Math.max(-35, Math.min(35, e.gamma));
+        const b = Math.max(0, Math.min(75, e.beta));
+        updateLighting(((g + 35) / 70) * 100, (b / 75) * 100, (g / 35) * 2.8);
+      }
+
+      if (window.DeviceOrientationEvent) {
+        if (typeof DeviceOrientationEvent.requestPermission === 'function') {
+          const unlock = () => {
+            DeviceOrientationEvent.requestPermission()
+              .then((state) => {
+                if (state === 'granted') {
+                  window.addEventListener('deviceorientation', handleOrientation, { passive: true });
+                }
+              })
+              .catch(() => {});
+          };
+          window.addEventListener('touchstart', unlock, { once: true, passive: true });
+        } else {
+          window.addEventListener('deviceorientation', handleOrientation, { passive: true });
+        }
+      }
+    })();
+
+    // 2. Scroll Reveal Animation
+    const revealObserver = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          revealObserver.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.08 });
+
+    document.querySelectorAll('.reveal').forEach((el, i) => {
+      el.style.transitionDelay = `${i * 55}ms`;
+      revealObserver.observe(el);
+    });
+
+    // 3. Scroll-Spy for Monochrome Thumb Dock
+    const sections = ['studio', 'abyss-needle', 'pedigree', 'connect']
+      .map((id) => document.getElementById(id))
+      .filter(Boolean);
+    const dockLinks = document.querySelectorAll('.dock-link');
+
+    function setActiveDock(id) {
+      dockLinks.forEach((link) => {
+        link.classList.toggle('active', link.getAttribute('data-target') === id);
+      });
+    }
+
+    const spyObserver = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          setActiveDock(entry.target.id);
+        }
+      });
+    }, { rootMargin: '-35% 0px -50% 0px' });
+
+    sections.forEach((sec) => spyObserver.observe(sec));
+
+    dockLinks.forEach((link) => {
+      link.addEventListener('click', () => {
+        setActiveDock(link.getAttribute('data-target'));
+        if (navigator.vibrate) navigator.vibrate(8);
+      });
+    });
+
+    // 4. One-Tap Studio Email Copy (with mailto fallback)
+    const copyBtn = document.getElementById('copyEmailBtn');
+    const emailLabel = document.getElementById('emailBtnLabel');
+    if (copyBtn && emailLabel) {
+      copyBtn.addEventListener('click', async () => {
+        const email = copyBtn.getAttribute('data-email');
+        try {
+          await navigator.clipboard.writeText(email);
+          emailLabel.textContent = `Copied · ${email}`;
+          if (navigator.vibrate) navigator.vibrate([10, 25, 10]);
+          setTimeout(() => { emailLabel.textContent = email; }, 2200);
+        } catch {
+          window.location.href = `mailto:${email}`;
+        }
+      });
+    }
+  </script>
+</body>
+</html>
