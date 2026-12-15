@@ -259,54 +259,16 @@
       height: auto;
       display: block;
       margin: 0 auto;
-      /* Soft bottom fade into pure black */
       -webkit-mask-image: linear-gradient(to bottom, black 88%, transparent 100%);
       mask-image: linear-gradient(to bottom, black 88%, transparent 100%);
-      transition: transform 0.35s ease, filter 0.35s ease;
+      transition: filter 0.35s ease;
     }
 
     .tower-showcase:hover .tower-graphic {
       filter: brightness(1.06);
     }
 
-    .tower-cta-row {
-      width: 100%;
-      padding: 6px 16px 4px;
-      display: flex;
-      justify-content: center;
-    }
-
-    .btn-monolith {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 10px;
-      width: 100%;
-      min-height: 48px;
-      padding: 12px 20px;
-      border-radius: var(--radius-md);
-      background: linear-gradient(180deg, rgba(38, 38, 42, 0.85) 0%, rgba(16, 16, 18, 0.95) 100%);
-      border: 1px solid var(--border-rim);
-      color: var(--text-white);
-      text-decoration: none;
-      font-size: 0.88rem;
-      font-weight: 600;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.75);
-      transition: transform 0.16s ease, border-color 0.2s ease, background 0.2s ease;
-    }
-
-    .btn-monolith:active {
-      transform: scale(0.98);
-    }
-
-    .btn-monolith:hover {
-      border-color: rgba(255, 255, 255, 0.36);
-      background: linear-gradient(180deg, rgba(50, 50, 55, 0.9) 0%, rgba(22, 22, 25, 0.98) 100%);
-    }
-
-    /* Instagram Callout Banner (Matches Mockup) */
+    /* Instagram Callout Banner */
     .ig-callout {
       display: flex;
       align-items: center;
@@ -367,7 +329,7 @@
 
     /* Connect Box at the Bottom */
     .connect-card {
-      padding: 26px 20px 22px;
+      padding: 26px 20px 24px;
       text-align: center;
     }
 
@@ -378,28 +340,23 @@
       margin-bottom: 18px;
     }
 
-    .connect-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 10px;
-    }
-
     .connect-btn {
       display: flex;
       align-items: center;
       justify-content: center;
-      gap: 8px;
-      min-height: 46px;
-      padding: 10px 14px;
+      gap: 10px;
+      width: 100%;
+      min-height: 48px;
+      padding: 12px 16px;
       border-radius: var(--radius-md);
-      background: rgba(255, 255, 255, 0.035);
+      background: rgba(255, 255, 255, 0.04);
       border: 1px solid var(--border-subtle);
       border-top-color: var(--border-rim);
       color: var(--text-white);
       text-decoration: none;
-      font-family: var(--font-sans);
+      font-family: var(--font-mono);
       font-size: 0.86rem;
-      font-weight: 600;
+      font-weight: 500;
       letter-spacing: 0.03em;
       cursor: pointer;
       transition: background 0.2s ease, border-color 0.2s ease, transform 0.15s ease;
@@ -412,13 +369,6 @@
     .connect-btn:hover {
       background: rgba(255, 255, 255, 0.08);
       border-color: rgba(255, 255, 255, 0.28);
-    }
-
-    .connect-btn-full {
-      grid-column: 1 / -1;
-      font-family: var(--font-mono);
-      font-size: 0.78rem;
-      color: var(--text-silver);
     }
 
     footer {
@@ -586,18 +536,13 @@
       <section id="connect" class="obsidian-card connect-card reveal">
         <h2 class="section-heading">CONNECT</h2>
         <p class="connect-sub">Demo Day inquiries, press &amp; studio updates</p>
-        <div class="connect-grid">
-          <a href="https://instagram.com/kimpalegames" target="_blank" rel="noopener noreferrer" class="connect-btn">
-            Instagram
-          </a>
-          <a href="https://github.com/kimpale" target="_blank" rel="noopener noreferrer" class="connect-btn">
-            GitHub
-          </a>
-          <!-- TODO: Replace placeholder email once Kimpale studio inbox is live -->
-          <button type="button" id="copyEmailBtn" class="connect-btn connect-btn-full" data-email="hello@kimpale.com">
-            Studio Email · hello@kimpale.com (Coming Soon)
-          </button>
-        </div>
+        <button type="button" id="copyEmailBtn" class="connect-btn" data-email="kimhaataja@gmail.com">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="2" y="4" width="20" height="16" rx="2"></rect>
+            <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path>
+          </svg>
+          <span id="emailBtnLabel">kimhaataja@gmail.com</span>
+        </button>
       </section>
     </div>
 
@@ -624,144 +569,9 @@
             class="tower-graphic"
           />
         </a>
-
-        <div class="tower-cta-row">
-          <a href="https://kimpale.github.io/abyss-needle/" class="btn-monolith">
-            <span>Enter Abyss Needle</span>
-            <span aria-hidden="true">→</span>
-          </a>
-        </div>
       </section>
 
       <!-- Instagram Callout Banner -->
       <a href="https://instagram.com/kimpalegames" target="_blank" rel="noopener noreferrer" class="ig-callout reveal">
         <span>Perhaps more <strong>ABYSS NEEDLE</strong> on IG?</span>
-        <svg class="ig-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
-          <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
-          <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
-        </svg>
-      </a>
-    </div>
-
-    <footer>
-      © 2026 KIMPALE STUDIO · OULU, FINLAND
-    </footer>
-  </main>
-
-  <!-- Monochrome Bottom Quick-Access Menu Bar -->
-  <nav class="thumb-dock" aria-label="Quick Navigation">
-    <a href="#studio" class="dock-link active" data-target="studio">Studio</a>
-    <a href="#abyss-needle" class="dock-link" data-target="abyss-needle">Abyss Needle</a>
-    <a href="#pedigree" class="dock-link" data-target="pedigree">Pedigree</a>
-    <a href="#connect" class="dock-link" data-target="connect">Connect</a>
-  </nav>
-
-  <script>
-    // 1. Discreet Metallic Sheen & Subtle Chunk Tilt
-    (function initSpecularity() {
-      const root = document.documentElement;
-      const chunk = document.querySelector('.chunk-logo');
-
-      function updateLighting(xPct, yPct, tiltDeg = 0) {
-        root.style.setProperty('--sheen-x', `${xPct.toFixed(1)}%`);
-        root.style.setProperty('--sheen-y', `${yPct.toFixed(1)}%`);
-        if (chunk) {
-          chunk.style.transform = `translateY(-2px) rotate(${tiltDeg.toFixed(2)}deg)`;
-        }
-      }
-
-      window.addEventListener('pointermove', (e) => {
-        const x = (e.clientX / window.innerWidth) * 100;
-        const y = (e.clientY / window.innerHeight) * 100;
-        updateLighting(x, y, ((x - 50) / 50) * 2.2);
-      }, { passive: true });
-
-      function handleOrientation(e) {
-        if (e.gamma === null || e.beta === null) return;
-        const g = Math.max(-35, Math.min(35, e.gamma));
-        const b = Math.max(0, Math.min(75, e.beta));
-        updateLighting(((g + 35) / 70) * 100, (b / 75) * 100, (g / 35) * 2.8);
-      }
-
-      if (window.DeviceOrientationEvent) {
-        if (typeof DeviceOrientationEvent.requestPermission === 'function') {
-          const unlock = () => {
-            DeviceOrientationEvent.requestPermission()
-              .then((state) => {
-                if (state === 'granted') {
-                  window.addEventListener('deviceorientation', handleOrientation, { passive: true });
-                }
-              })
-              .catch(() => {});
-          };
-          window.addEventListener('touchstart', unlock, { once: true, passive: true });
-        } else {
-          window.addEventListener('deviceorientation', handleOrientation, { passive: true });
-        }
-      }
-    })();
-
-    // 2. Scroll Reveal Animation
-    const revealObserver = new IntersectionObserver((entries) => {
-      entries.forEach((entry) => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add('visible');
-          revealObserver.unobserve(entry.target);
-        }
-      });
-    }, { threshold: 0.08 });
-
-    document.querySelectorAll('.reveal').forEach((el, i) => {
-      el.style.transitionDelay = `${i * 55}ms`;
-      revealObserver.observe(el);
-    });
-
-    // 3. Scroll-Spy for Monochrome Thumb Dock
-    const sections = ['studio', 'abyss-needle', 'pedigree', 'connect']
-      .map((id) => document.getElementById(id))
-      .filter(Boolean);
-    const dockLinks = document.querySelectorAll('.dock-link');
-
-    function setActiveDock(id) {
-      dockLinks.forEach((link) => {
-        link.classList.toggle('active', link.getAttribute('data-target') === id);
-      });
-    }
-
-    const spyObserver = new IntersectionObserver((entries) => {
-      entries.forEach((entry) => {
-        if (entry.isIntersecting) {
-          setActiveDock(entry.target.id);
-        }
-      });
-    }, { rootMargin: '-35% 0px -50% 0px' });
-
-    sections.forEach((sec) => spyObserver.observe(sec));
-
-    dockLinks.forEach((link) => {
-      link.addEventListener('click', () => {
-        setActiveDock(link.getAttribute('data-target'));
-        if (navigator.vibrate) navigator.vibrate(8);
-      });
-    });
-
-    // 4. Placeholder Studio Email Copy Feedback
-    const copyBtn = document.getElementById('copyEmailBtn');
-    if (copyBtn) {
-      copyBtn.addEventListener('click', async () => {
-        const email = copyBtn.getAttribute('data-email');
-        const original = copyBtn.textContent;
-        try {
-          await navigator.clipboard.writeText(email);
-          copyBtn.textContent = `Copied placeholder · ${email}`;
-          if (navigator.vibrate) navigator.vibrate([10, 25, 10]);
-        } catch {
-          copyBtn.textContent = `${email} · Inbox launching soon`;
-        }
-        setTimeout(() => { copyBtn.textContent = original; }, 2200);
-      });
-    }
-  </script>
-</body>
-</html>
+        <svg class="ig-icon" viewBox="0 0 24
