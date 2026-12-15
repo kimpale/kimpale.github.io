@@ -3,24 +3,22 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <meta name="theme-color" content="#07080b" />
-  <meta name="description" content="Kimpale — Independent Finnish game studio crafting atmospheric sci-fi horror and transmedia worlds. Creators of Abyss Needle." />
-  <title>KIMPALE — Independent Game Studio</title>
+  <meta name="theme-color" content="#000000" />
+  <meta name="description" content="Kimpale Studio — An independent game studio in Oulu, Finland crafting state-of-the-art vertical experiences natively on mobile. Creators of Abyss Needle." />
+  <title>KIMPALE STUDIO — Independent Game Studio</title>
   <style>
     :root {
-      --bg-void: #07080b;
-      --bg-panel: rgba(15, 18, 24, 0.82);
-      --bg-panel-solid: #0f1218;
-      --border-metal: rgba(186, 202, 224, 0.14);
-      --border-bright: rgba(186, 202, 224, 0.32);
-      --text-primary: #eef2f7;
-      --text-secondary: #9aa6b8;
-      --text-dim: #647082;
-      --accent-ice: #8ecae6;
-      --accent-needle: #d94e4e;
+      --bg-void: #000000;
+      --surface-top: rgba(28, 28, 30, 0.62);
+      --surface-bottom: rgba(8, 8, 9, 0.92);
+      --border-subtle: rgba(255, 255, 255, 0.08);
+      --border-rim: rgba(255, 255, 255, 0.16);
+      --text-white: #f5f5f7;
+      --text-silver: #b4b6bc;
+      --text-muted: #76787e;
       --sheen-x: 50%;
-      --sheen-y: 25%;
-      --radius-lg: 18px;
+      --sheen-y: 20%;
+      --radius-xl: 22px;
       --radius-md: 12px;
       --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
       --font-mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
@@ -36,7 +34,7 @@
     html {
       scroll-behavior: smooth;
       background-color: var(--bg-void);
-      color: var(--text-primary);
+      color: var(--text-white);
       font-family: var(--font-sans);
       font-size: 16px;
       line-height: 1.55;
@@ -44,15 +42,13 @@
 
     body {
       min-height: 100dvh;
-      background:
-        radial-gradient(circle at 50% -10%, rgba(142, 202, 230, 0.09), transparent 55%),
-        radial-gradient(circle at 85% 90%, rgba(217, 78, 78, 0.06), transparent 50%),
-        var(--bg-void);
+      background-color: var(--bg-void);
+      color: var(--text-white);
       overflow-x: hidden;
-      padding-bottom: calc(92px + env(safe-area-inset-bottom));
+      padding-bottom: calc(96px + env(safe-area-inset-bottom));
     }
 
-    /* Discreet Architectural Scanline & Vignette Atmosphere */
+    /* Subtle CRT / Architectural Film Grain & Vignette */
     .atmosphere-overlay {
       position: fixed;
       inset: 0;
@@ -61,402 +57,381 @@
       background:
         repeating-linear-gradient(
           to bottom,
-          rgba(255, 255, 255, 0.018) 0px,
-          rgba(255, 255, 255, 0.018) 1px,
+          rgba(255, 255, 255, 0.012) 0px,
+          rgba(255, 255, 255, 0.012) 1px,
           transparent 1px,
           transparent 3px
         ),
-        radial-gradient(circle at center, transparent 58%, rgba(0, 0, 0, 0.52) 100%);
-    }
-
-    /* Subtle Geometric Grid Backdrop */
-    .grid-backdrop {
-      position: fixed;
-      inset: 0;
-      pointer-events: none;
-      z-index: 0;
-      opacity: 0.22;
-      background-image:
-        linear-gradient(to right, rgba(186, 202, 224, 0.06) 1px, transparent 1px),
-        linear-gradient(to bottom, rgba(186, 202, 224, 0.06) 1px, transparent 1px);
-      background-size: 44px 44px;
-      mask-image: radial-gradient(ellipse at 50% 20%, black 25%, transparent 78%);
-      -webkit-mask-image: radial-gradient(ellipse at 50% 20%, black 25%, transparent 78%);
+        radial-gradient(circle at 50% 40%, transparent 62%, rgba(0, 0, 0, 0.55) 100%);
     }
 
     .container {
       position: relative;
       z-index: 1;
       width: 100%;
-      max-width: 540px;
+      max-width: 520px;
       margin: 0 auto;
-      padding: calc(20px + env(safe-area-inset-top)) 18px 24px;
+      padding: calc(18px + env(safe-area-inset-top)) 16px 24px;
       display: flex;
       flex-direction: column;
-      gap: 18px;
+      gap: 20px;
     }
 
-    /* Top Status Bar */
-    .status-bar {
+    /* Top Header Bar */
+    .top-bar {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding: 6px 4px;
-      font-family: var(--font-mono);
+      padding: 4px 6px 2px;
       font-size: 0.72rem;
-      letter-spacing: 0.12em;
+      letter-spacing: 0.14em;
       text-transform: uppercase;
-      color: var(--text-dim);
+      color: var(--text-muted);
     }
 
-    .status-live {
-      display: inline-flex;
-      align-items: center;
-      gap: 7px;
-      color: var(--text-secondary);
+    .top-bar-brand strong {
+      color: var(--text-white);
+      font-weight: 700;
     }
 
-    .pulse-dot {
-      width: 7px;
-      height: 7px;
-      border-radius: 50%;
-      background-color: var(--accent-ice);
-      box-shadow: 0 0 10px var(--accent-ice);
-      animation: pulse 2.8s infinite ease-in-out;
-    }
-
-    @keyframes pulse {
-      0%, 100% { opacity: 0.45; transform: scale(0.92); }
-      50% { opacity: 1; transform: scale(1.15); }
-    }
-
-    /* Metallic Specular Card Surface */
-    .metal-card {
+    /* Smoked Obsidian & Brushed Silver Panel */
+    .obsidian-card {
       position: relative;
-      background: var(--bg-panel);
-      border: 1px solid var(--border-metal);
-      border-radius: var(--radius-lg);
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
+      background: linear-gradient(180deg, var(--surface-top) 0%, var(--surface-bottom) 100%);
+      border: 1px solid var(--border-subtle);
+      border-top-color: var(--border-rim);
+      border-radius: var(--radius-xl);
       overflow: hidden;
-      transition: border-color 0.25s ease, transform 0.25s ease;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.85);
     }
 
-    .metal-card::before {
+    .obsidian-card::before {
       content: "";
       position: absolute;
       inset: 0;
       pointer-events: none;
       background: radial-gradient(
-        circle 260px at var(--sheen-x) var(--sheen-y),
-        rgba(220, 236, 255, 0.11),
+        circle 280px at var(--sheen-x) var(--sheen-y),
+        rgba(255, 255, 255, 0.07),
         transparent 70%
       );
-      transition: opacity 0.3s ease;
     }
 
-    /* Hero Studio Monolith */
-    .hero-card {
-      padding: 28px 22px 24px;
-      text-align: center;
-      border-color: var(--border-bright);
-      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.55);
-    }
-
-    .needle-emblem {
-      width: 64px;
-      height: 64px;
-      margin: 0 auto 16px;
-      display: grid;
-      place-items: center;
-      border-radius: 16px;
-      background: linear-gradient(145deg, rgba(255,255,255,0.06), rgba(255,255,255,0.01));
-      border: 1px solid var(--border-bright);
-      box-shadow: inset 0 1px 0 rgba(255,255,255,0.12), 0 8px 24px rgba(0,0,0,0.45);
-    }
-
-    .needle-emblem svg {
-      width: 34px;
-      height: 34px;
-      filter: drop-shadow(0 0 8px rgba(142, 202, 230, 0.35));
-      transition: transform 0.2s ease-out;
-    }
-
-    .studio-kicker {
-      font-family: var(--font-mono);
-      font-size: 0.74rem;
-      letter-spacing: 0.22em;
-      text-transform: uppercase;
-      color: var(--accent-ice);
-      margin-bottom: 6px;
-    }
-
-    h1 {
-      font-size: clamp(2rem, 8vw, 2.65rem);
-      font-weight: 800;
-      letter-spacing: 0.16em;
-      text-indent: 0.16em;
-      line-height: 1.1;
-      background: linear-gradient(180deg, #ffffff 15%, #9aa8bc 100%);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      margin-bottom: 12px;
-    }
-
-    .hero-pitch {
-      font-size: 0.98rem;
-      color: var(--text-secondary);
-      max-width: 38ch;
-      margin: 0 auto 18px;
-      line-height: 1.5;
-    }
-
-    .tag-row {
+    /* Hero Section with Floating Kimpale Chunk Logo */
+    .hero-section {
       display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
-      gap: 7px;
-    }
-
-    .tag {
-      font-family: var(--font-mono);
-      font-size: 0.7rem;
-      letter-spacing: 0.06em;
-      padding: 4px 10px;
-      border-radius: 999px;
-      background: rgba(255, 255, 255, 0.04);
-      border: 1px solid var(--border-metal);
-      color: var(--text-secondary);
-    }
-
-    /* Flagship Project Spotlight */
-    .flagship-card {
-      padding: 22px 20px;
-      border-left: 3px solid var(--accent-needle);
-    }
-
-    .card-eyebrow {
-      display: flex;
+      flex-direction: column;
       align-items: center;
-      justify-content: space-between;
-      font-family: var(--font-mono);
-      font-size: 0.72rem;
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
-      color: var(--accent-needle);
-      margin-bottom: 8px;
+      text-align: center;
     }
 
-    .card-eyebrow span:last-child {
-      color: var(--text-dim);
-    }
-
-    h2 {
-      font-size: 1.42rem;
-      font-weight: 700;
-      letter-spacing: 0.06em;
-      color: var(--text-primary);
-      margin-bottom: 8px;
-    }
-
-    .card-desc {
-      font-size: 0.94rem;
-      color: var(--text-secondary);
-      margin-bottom: 18px;
-    }
-
-    .btn-primary {
+    .chunk-stage {
+      width: 100%;
+      padding: 12px 16px 6px;
       display: flex;
+      justify-content: center;
+      align-items: center;
+      background: radial-gradient(circle at 50% 52%, rgba(255, 255, 255, 0.07) 0%, transparent 66%);
+    }
+
+    .chunk-logo {
+      width: min(74%, 290px);
+      height: auto;
+      display: block;
+      filter: drop-shadow(0 20px 32px rgba(0, 0, 0, 0.9));
+      animation: chunkFloat 6s ease-in-out infinite;
+      transition: transform 0.2s ease-out;
+      will-change: transform;
+    }
+
+    @keyframes chunkFloat {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-6px); }
+    }
+
+    .hero-card {
+      width: 100%;
+      padding: 26px 20px 20px;
+      margin-top: -6px;
+    }
+
+    .studio-heading {
+      font-size: clamp(1.35rem, 5vw, 1.65rem);
+      font-weight: 400;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--text-silver);
+      margin-bottom: 16px;
+    }
+
+    .studio-heading strong {
+      font-weight: 800;
+      color: var(--text-white);
+    }
+
+    .hero-copy {
+      font-size: 0.9rem;
+      line-height: 1.65;
+      color: var(--text-silver);
+      max-width: 40ch;
+      margin: 0 auto 22px;
+    }
+
+    .hero-copy span {
+      display: block;
+    }
+
+    .pillar-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border-subtle);
+      font-size: 0.65rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--text-silver);
+    }
+
+    /* Flagship Title & Tower Showcase */
+    .flagship-wrapper {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .flagship-header-card {
+      width: 100%;
+      padding: 26px 20px 18px;
+      text-align: center;
+      border-bottom-left-radius: 0;
+      border-bottom-right-radius: 0;
+      border-bottom: none;
+      background: linear-gradient(180deg, rgba(26, 26, 28, 0.72) 0%, rgba(0, 0, 0, 0) 100%);
+      box-shadow: none;
+    }
+
+    .kicker {
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--text-silver);
+      margin-bottom: 4px;
+    }
+
+    h1.game-title {
+      font-size: clamp(1.6rem, 6.2vw, 2rem);
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--text-white);
+      margin-bottom: 14px;
+    }
+
+    .game-desc {
+      font-size: 0.88rem;
+      line-height: 1.55;
+      color: var(--text-silver);
+      max-width: 39ch;
+      margin: 0 auto 12px;
+    }
+
+    .platform-label {
+      font-size: 0.76rem;
+      font-weight: 500;
+      letter-spacing: 0.06em;
+      color: var(--text-muted);
+      margin-top: 8px;
+    }
+
+    .tower-showcase {
+      position: relative;
+      width: 100%;
+      display: block;
+      text-decoration: none;
+      margin-top: -6px;
+    }
+
+    .tower-graphic {
+      width: 100%;
+      height: auto;
+      display: block;
+      margin: 0 auto;
+      /* Soft bottom fade into pure black */
+      -webkit-mask-image: linear-gradient(to bottom, black 88%, transparent 100%);
+      mask-image: linear-gradient(to bottom, black 88%, transparent 100%);
+      transition: transform 0.35s ease, filter 0.35s ease;
+    }
+
+    .tower-showcase:hover .tower-graphic {
+      filter: brightness(1.06);
+    }
+
+    .tower-cta-row {
+      width: 100%;
+      padding: 6px 16px 4px;
+      display: flex;
+      justify-content: center;
+    }
+
+    .btn-monolith {
+      display: inline-flex;
       align-items: center;
       justify-content: center;
       gap: 10px;
       width: 100%;
       min-height: 48px;
-      padding: 12px 18px;
+      padding: 12px 20px;
       border-radius: var(--radius-md);
-      background: linear-gradient(135deg, #1b2432 0%, #111620 100%);
-      border: 1px solid var(--border-bright);
-      color: #ffffff;
+      background: linear-gradient(180deg, rgba(38, 38, 42, 0.85) 0%, rgba(16, 16, 18, 0.95) 100%);
+      border: 1px solid var(--border-rim);
+      color: var(--text-white);
       text-decoration: none;
+      font-size: 0.88rem;
       font-weight: 600;
-      font-size: 0.95rem;
-      letter-spacing: 0.03em;
-      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.4);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.75);
       transition: transform 0.16s ease, border-color 0.2s ease, background 0.2s ease;
     }
 
-    .btn-primary:active {
+    .btn-monolith:active {
       transform: scale(0.98);
     }
 
-    .btn-primary:hover {
-      border-color: var(--accent-ice);
-      background: linear-gradient(135deg, #222e40 0%, #151c28 100%);
+    .btn-monolith:hover {
+      border-color: rgba(255, 255, 255, 0.36);
+      background: linear-gradient(180deg, rgba(50, 50, 55, 0.9) 0%, rgba(22, 22, 25, 0.98) 100%);
     }
 
-    /* Interactive Quick-Access Dossier Accordions */
-    .dossier-stack {
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
-
-    .dossier-item {
-      border-radius: var(--radius-md);
-    }
-
-    .dossier-trigger {
-      width: 100%;
-      min-height: 52px;
-      padding: 14px 18px;
-      background: transparent;
-      border: none;
-      color: var(--text-primary);
+    /* Instagram Callout Banner (Matches Mockup) */
+    .ig-callout {
       display: flex;
       align-items: center;
-      justify-content: space-between;
-      text-align: left;
-      cursor: pointer;
-      font-family: var(--font-sans);
+      justify-content: center;
+      gap: 14px;
+      padding: 14px 16px;
+      text-decoration: none;
+      color: var(--text-silver);
       font-size: 0.95rem;
       font-weight: 600;
+      letter-spacing: 0.01em;
+      border-radius: var(--radius-md);
+      transition: color 0.2s ease, transform 0.16s ease;
     }
 
-    .dossier-title-group {
-      display: flex;
-      align-items: center;
-      gap: 12px;
+    .ig-callout:active {
+      transform: scale(0.98);
     }
 
-    .dossier-num {
-      font-family: var(--font-mono);
-      font-size: 0.75rem;
-      color: var(--accent-ice);
-      opacity: 0.85;
+    .ig-callout:hover {
+      color: var(--text-white);
     }
 
-    .chevron {
-      width: 18px;
-      height: 18px;
-      color: var(--text-secondary);
-      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+    .ig-callout strong {
+      color: var(--text-white);
+      font-weight: 700;
+    }
+
+    .ig-icon {
+      width: 34px;
+      height: 34px;
       flex-shrink: 0;
+      color: var(--text-white);
     }
 
-    .dossier-item[data-open="true"] .chevron {
-      transform: rotate(180deg);
-      color: var(--accent-ice);
+    /* Studio & Founder Pedigree Card */
+    .info-card {
+      padding: 28px 22px;
+      text-align: center;
     }
 
-    .dossier-content {
-      display: grid;
-      grid-template-rows: 0fr;
-      transition: grid-template-rows 0.3s cubic-bezier(0.22, 1, 0.36, 1);
-    }
-
-    .dossier-item[data-open="true"] .dossier-content {
-      grid-template-rows: 1fr;
-    }
-
-    .dossier-inner {
-      overflow: hidden;
-    }
-
-    .dossier-body {
-      padding: 0 18px 18px;
-      font-size: 0.91rem;
-      color: var(--text-secondary);
-      border-top: 1px solid rgba(186, 202, 224, 0.08);
-      padding-top: 12px;
-    }
-
-    .spec-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 10px;
-      margin-top: 6px;
-    }
-
-    .spec-box {
-      padding: 10px 12px;
-      border-radius: 10px;
-      background: rgba(255, 255, 255, 0.025);
-      border: 1px solid rgba(186, 202, 224, 0.08);
-    }
-
-    .spec-label {
-      display: block;
-      font-family: var(--font-mono);
-      font-size: 0.66rem;
-      letter-spacing: 0.1em;
+    .section-heading {
+      font-size: 1.02rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
       text-transform: uppercase;
-      color: var(--text-dim);
-      margin-bottom: 3px;
+      color: var(--text-white);
+      margin-bottom: 14px;
     }
 
-    .spec-value {
-      font-size: 0.86rem;
-      font-weight: 600;
-      color: var(--text-primary);
+    .info-body {
+      font-size: 0.88rem;
+      line-height: 1.62;
+      color: var(--text-silver);
+      max-width: 42ch;
+      margin: 0 auto;
     }
 
-    /* Connect & Contact Card */
+    /* Connect Box at the Bottom */
     .connect-card {
-      padding: 20px;
+      padding: 26px 20px 22px;
+      text-align: center;
+    }
+
+    .connect-sub {
+      font-size: 0.84rem;
+      color: var(--text-muted);
+      margin-top: -6px;
+      margin-bottom: 18px;
     }
 
     .connect-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
       gap: 10px;
-      margin-top: 12px;
     }
 
-    .social-btn {
+    .connect-btn {
       display: flex;
       align-items: center;
       justify-content: center;
       gap: 8px;
       min-height: 46px;
-      padding: 10px 12px;
+      padding: 10px 14px;
       border-radius: var(--radius-md);
-      background: rgba(255, 255, 255, 0.03);
-      border: 1px solid var(--border-metal);
-      color: var(--text-primary);
+      background: rgba(255, 255, 255, 0.035);
+      border: 1px solid var(--border-subtle);
+      border-top-color: var(--border-rim);
+      color: var(--text-white);
       text-decoration: none;
-      font-size: 0.88rem;
-      font-weight: 500;
+      font-family: var(--font-sans);
+      font-size: 0.86rem;
+      font-weight: 600;
+      letter-spacing: 0.03em;
       cursor: pointer;
-      transition: border-color 0.2s ease, background 0.2s ease, transform 0.15s ease;
+      transition: background 0.2s ease, border-color 0.2s ease, transform 0.15s ease;
     }
 
-    .social-btn:active {
-      transform: scale(0.97);
+    .connect-btn:active {
+      transform: scale(0.98);
     }
 
-    .social-btn:hover {
-      border-color: var(--border-bright);
-      background: rgba(255, 255, 255, 0.06);
+    .connect-btn:hover {
+      background: rgba(255, 255, 255, 0.08);
+      border-color: rgba(255, 255, 255, 0.28);
     }
 
-    .copy-btn-full {
+    .connect-btn-full {
       grid-column: 1 / -1;
       font-family: var(--font-mono);
-      font-size: 0.8rem;
-      letter-spacing: 0.04em;
-      color: var(--accent-ice);
+      font-size: 0.78rem;
+      color: var(--text-silver);
     }
 
     footer {
       text-align: center;
       font-family: var(--font-mono);
-      font-size: 0.7rem;
-      letter-spacing: 0.1em;
-      color: var(--text-dim);
-      padding-top: 6px;
+      font-size: 0.68rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      padding-top: 4px;
     }
 
-    /* Floating Mobile Thumb Dock */
+    /* Monochrome Quick-Access Bottom Menu Bar */
     .thumb-dock {
       position: fixed;
       left: 50%;
@@ -465,34 +440,42 @@
       z-index: 40;
       display: flex;
       align-items: center;
-      gap: 4px;
-      padding: 6px;
+      gap: 3px;
+      padding: 5px;
       border-radius: 999px;
-      background: rgba(12, 15, 21, 0.88);
-      border: 1px solid var(--border-bright);
-      backdrop-filter: blur(16px);
-      -webkit-backdrop-filter: blur(16px);
-      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.65);
+      background: rgba(14, 14, 16, 0.88);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.1),
+        0 14px 36px rgba(0, 0, 0, 0.9);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      max-width: calc(100vw - 24px);
     }
 
     .dock-link {
-      padding: 9px 15px;
+      padding: 9px 13px;
       border-radius: 999px;
-      font-size: 0.8rem;
+      font-size: 0.76rem;
       font-weight: 600;
-      color: var(--text-secondary);
+      letter-spacing: 0.04em;
+      color: var(--text-muted);
       text-decoration: none;
       white-space: nowrap;
-      transition: background 0.2s ease, color 0.2s ease;
+      transition: background 0.2s ease, color 0.2s ease, box-shadow 0.2s ease;
     }
 
-    .dock-link:hover,
+    .dock-link:hover {
+      color: var(--text-silver);
+    }
+
     .dock-link.active {
-      background: rgba(142, 202, 230, 0.14);
-      color: #ffffff;
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.14) 0%, rgba(255, 255, 255, 0.06) 100%);
+      color: var(--text-white);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.2);
     }
 
-    /* Scroll Reveal Motion */
+    /* Subtle Scroll Reveal */
     .reveal {
       opacity: 0;
       transform: translateY(14px);
@@ -504,304 +487,11 @@
       transform: translateY(0);
     }
 
-    /* Smart Desktop Translation (>= 820px) */
-    @media (min-width: 820px) {
+    /* Smart Desktop Translation (>= 860px) */
+    @media (min-width: 860px) {
       body {
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        padding: 48px 24px;
+        padding: 36px 24px 96px;
       }
 
       .container {
-        max-width: 960px;
-        display: grid;
-        grid-template-columns: 1fr 1.15fr;
-        gap: 24px;
-        align-items: start;
-      }
-
-      .status-bar {
-        grid-column: 1 / -1;
-      }
-
-      .hero-card {
-        position: sticky;
-        top: 36px;
-        padding: 40px 30px;
-      }
-
-      .right-column {
-        display: flex;
-        flex-direction: column;
-        gap: 18px;
-      }
-
-      footer {
-        grid-column: 1 / -1;
-        margin-top: 8px;
-      }
-
-      .thumb-dock {
-        display: none;
-      }
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-      *, *::before, *::after {
-        animation: none !important;
-        transition: none !important;
-        scroll-behavior: auto !important;
-      }
-      .reveal {
-        opacity: 1;
-        transform: none;
-      }
-    }
-  </style>
-</head>
-<body>
-  <div class="grid-backdrop" aria-hidden="true"></div>
-  <div class="atmosphere-overlay" aria-hidden="true"></div>
-
-  <main class="container">
-    <!-- Top Status Line -->
-    <div class="status-bar reveal">
-      <span class="status-live"><span class="pulse-dot"></span> DEMO DAY BUILD</span>
-      <span>HELSINKI · OULU, FI</span>
-    </div>
-
-    <!-- Left / Top Monolith: Studio Identity -->
-    <section id="studio" class="metal-card hero-card reveal">
-      <div class="needle-emblem" aria-hidden="true">
-        <!-- Architectural Needle Blade SVG -->
-        <svg viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
-          <path d="M18 2L22.5 18L18 34L13.5 18L18 2Z" stroke="#EEF2F7" stroke-width="1.5" fill="rgba(142, 202, 230, 0.14)"/>
-          <line x1="18" y1="2" x2="18" y2="34" stroke="#8ECAE6" stroke-width="1.2"/>
-          <circle cx="18" cy="18" r="2.2" fill="#D94E4E"/>
-        </svg>
-      </div>
-      <p class="studio-kicker">Independent Game Studio</p>
-      <h1>KIMPALE</h1>
-      <p class="hero-pitch">
-        Crafting atmospheric sci-fi horror and architectural transmedia worlds engineered natively for mobile.
-      </p>
-      <div class="tag-row">
-        <span class="tag">Unreal Engine 5</span>
-        <span class="tag">Mobile-First 9:16</span>
-        <span class="tag">3D &amp; MetaHuman</span>
-      </div>
-    </section>
-
-    <!-- Right / Bottom Stack: Flagship + Dossiers + Connect -->
-    <div class="right-column">
-      <!-- Flagship Game Card -->
-      <section id="flagship" class="metal-card flagship-card reveal">
-        <div class="card-eyebrow">
-          <span>FLAGSHIP TITLE</span>
-          <span>iOS · ANDROID</span>
-        </div>
-        <h2>ABYSS NEEDLE</h2>
-        <p class="card-desc">
-          A vertical-format mobile sci-fi horror experience set inside a corrupt quantum simulation aboard a toroidal interstellar starship.
-        </p>
-        <a href="https://kimpale.github.io/abyss-needle/" class="btn-primary">
-          <span>Explore Abyss Needle</span>
-          <span aria-hidden="true">→</span>
-        </a>
-      </section>
-
-      <!-- Expandable Quick-Access Dossiers -->
-      <section class="dossier-stack reveal" aria-label="Studio Dossiers">
-        <div class="metal-card dossier-item" data-open="true">
-          <button class="dossier-trigger" type="button" aria-expanded="true">
-            <span class="dossier-title-group">
-              <span class="dossier-num">01</span>
-              <span>Studio &amp; Founder Pedigree</span>
-            </span>
-            <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-              <polyline points="6 9 12 15 18 9"></polyline>
-            </svg>
-          </button>
-          <div class="dossier-content">
-            <div class="dossier-inner">
-              <div class="dossier-body">
-                Founded by Finnish game developer Kim Haataja (ex-Rovio Entertainment), Kimpale pairs lean solo-auteur engineering with modular procedural 3D pipelines to deliver console-grade atmosphere on handheld devices—designed from day one for viral vertical short-form gameplay.
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <div class="metal-card dossier-item" data-open="false">
-          <button class="dossier-trigger" type="button" aria-expanded="false">
-            <span class="dossier-title-group">
-              <span class="dossier-num">02</span>
-              <span>Production Snapshot</span>
-            </span>
-            <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-              <polyline points="6 9 12 15 18 9"></polyline>
-            </svg>
-          </button>
-          <div class="dossier-content">
-            <div class="dossier-inner">
-              <div class="dossier-body">
-                <div class="spec-grid">
-                  <div class="spec-box">
-                    <span class="spec-label">Engine</span>
-                    <span class="spec-value">Unreal Engine 5</span>
-                  </div>
-                  <div class="spec-box">
-                    <span class="spec-label">Format</span>
-                    <span class="spec-value">Native Vertical 9:16</span>
-                  </div>
-                  <div class="spec-box">
-                    <span class="spec-label">Stage</span>
-                    <span class="spec-value">Playable Prototype</span>
-                  </div>
-                  <div class="spec-box">
-                    <span class="spec-label">Scope</span>
-                    <span class="spec-value">5-Chapter Universe</span>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- Connect & Contact -->
-      <section id="connect" class="metal-card connect-card reveal">
-        <div class="card-eyebrow" style="color: var(--accent-ice);">
-          <span>CONNECT &amp; PRESS</span>
-          <span>@KIMPALEGAMES</span>
-        </div>
-        <div class="connect-grid">
-          <a href="https://instagram.com/kimpalegames" target="_blank" rel="noopener noreferrer" class="social-btn">
-            Instagram
-          </a>
-          <a href="https://github.com/kimpale" target="_blank" rel="noopener noreferrer" class="social-btn">
-            GitHub
-          </a>
-          <button type="button" id="copyEmailBtn" class="social-btn copy-btn-full" data-email="kim@kimpale.com">
-            Tap to copy email · kim@kimpale.com
-          </button>
-        </div>
-      </section>
-    </div>
-
-    <footer>
-      © 2026 KIMPALE · FINLAND
-    </footer>
-  </main>
-
-  <!-- Mobile Bottom Thumb Dock -->
-  <nav class="thumb-dock" aria-label="Quick Navigation">
-    <a href="#studio" class="dock-link active">Studio</a>
-    <a href="#flagship" class="dock-link">Abyss Needle</a>
-    <a href="#connect" class="dock-link">Connect</a>
-  </nav>
-
-  <script>
-    // 1. Discreet Pointer & Mobile Gyroscope Specular Lighting
-    (function initMetallicSheen() {
-      const root = document.documentElement;
-      const emblemSvg = document.querySelector('.needle-emblem svg');
-
-      function updateSheen(xPercent, yPercent, tiltX = 0) {
-        root.style.setProperty('--sheen-x', `${xPercent.toFixed(1)}%`);
-        root.style.setProperty('--sheen-y', `${yPercent.toFixed(1)}%`);
-        if (emblemSvg) {
-          emblemSvg.style.transform = `rotate(${tiltX * 0.22}deg)`;
-        }
-      }
-
-      window.addEventListener('pointermove', (e) => {
-        const x = (e.clientX / window.innerWidth) * 100;
-        const y = (e.clientY / window.innerHeight) * 100;
-        updateSheen(x, y, (x - 50) * 0.25);
-      }, { passive: true });
-
-      function handleOrientation(e) {
-        if (e.gamma === null || e.beta === null) return;
-        const clampedGamma = Math.max(-35, Math.min(35, e.gamma));
-        const clampedBeta = Math.max(0, Math.min(75, e.beta));
-        const x = ((clampedGamma + 35) / 70) * 100;
-        const y = (clampedBeta / 75) * 100;
-        updateSheen(x, y, clampedGamma);
-      }
-
-      if (window.DeviceOrientationEvent) {
-        if (typeof DeviceOrientationEvent.requestPermission === 'function') {
-          // iOS 13+: Bind silently on first user interaction without blocking UI
-          const enableIOSGyro = () => {
-            DeviceOrientationEvent.requestPermission()
-              .then((state) => {
-                if (state === 'granted') {
-                  window.addEventListener('deviceorientation', handleOrientation, { passive: true });
-                }
-              })
-              .catch(() => {});
-            window.removeEventListener('touchstart', enableIOSGyro);
-          };
-          window.addEventListener('touchstart', enableIOSGyro, { once: true, passive: true });
-        } else {
-          window.addEventListener('deviceorientation', handleOrientation, { passive: true });
-        }
-      }
-    })();
-
-    // 2. Smooth Scroll Reveal
-    const observer = new IntersectionObserver((entries) => {
-      entries.forEach((entry) => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add('visible');
-          observer.unobserve(entry.target);
-        }
-      });
-    }, { threshold: 0.08 });
-
-    document.querySelectorAll('.reveal').forEach((el, idx) => {
-      el.style.transitionDelay = `${idx * 60}ms`;
-      observer.observe(el);
-    });
-
-    // 3. Interactive Dossier Drawers with Micro-Haptic Tap
-    document.querySelectorAll('.dossier-trigger').forEach((btn) => {
-      btn.addEventListener('click', () => {
-        const item = btn.closest('.dossier-item');
-        const isOpen = item.getAttribute('data-open') === 'true';
-        item.setAttribute('data-open', String(!isOpen));
-        btn.setAttribute('aria-expanded', String(!isOpen));
-        if (navigator.vibrate) navigator.vibrate(10);
-      });
-    });
-
-    // 4. One-Tap Email Copy for Demo Day Networking
-    const copyBtn = document.getElementById('copyEmailBtn');
-    if (copyBtn) {
-      copyBtn.addEventListener('click', async () => {
-        const email = copyBtn.getAttribute('data-email');
-        try {
-          await navigator.clipboard.writeText(email);
-          const original = copyBtn.textContent;
-          copyBtn.textContent = `Copied · ${email}`;
-          if (navigator.vibrate) navigator.vibrate([12, 30, 12]);
-          setTimeout(() => { copyBtn.textContent = original; }, 2200);
-        } catch {
-          window.location.href = `mailto:${email}`;
-        }
-      });
-    }
-
-    // 5. Active State for Mobile Thumb Dock
-    const dockLinks = document.querySelectorAll('.dock-link');
-    dockLinks.forEach((link) => {
-      link.addEventListener('click', () => {
-        dockLinks.forEach((l) => l.classList.remove('active'));
-        link.classList.add('active');
-        if (navigator.vibrate) navigator.vibrate(8);
-      });
-    });
-  </script>
-</body>
-</html>
+        max
